@@ -40,6 +40,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = module.regions.regions[random_integer.region_index.result].name
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "1a9ad6a7-1ff8-4c4e-97bb-c10156a01e7f"
+  }
 }
 
 # Create a Storage Account for Blob Storage
@@ -50,6 +53,9 @@ resource "azurerm_storage_account" "example" {
   name                            = module.naming.storage_account.name_unique
   resource_group_name             = azurerm_resource_group.example.name
   allow_nested_items_to_be_public = false
+  tags = {
+    yor_trace = "0d6c2251-7ac0-42d2-845f-c80646ad57d3"
+  }
 }
 
 # Create a Storage Container

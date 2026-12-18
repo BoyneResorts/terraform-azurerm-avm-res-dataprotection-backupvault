@@ -44,6 +44,7 @@ resource "azurerm_resource_group" "example" {
     Environment = "Demo"
     Deployment  = "Terraform"
     Service     = "Data Protection"
+    yor_trace   = "6fb5912c-c774-463e-a617-25ffe2e35dfe"
   }
 }
 
@@ -54,6 +55,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "de9cdb55-708e-42ae-a3c6-87780a19cbbb"
+  }
 }
 
 # Managed Disk
@@ -67,6 +71,7 @@ resource "azurerm_managed_disk" "example" {
   tags = {
     Environment = "Demo"
     Purpose     = "Disk Backup"
+    yor_trace   = "d92e7cab-3282-4b1b-9ce1-7744d12aeda8"
   }
 }
 
@@ -77,6 +82,7 @@ resource "azurerm_resource_group" "snapshots" {
   tags = {
     Environment = "Demo"
     Purpose     = "Disk Snapshots"
+    yor_trace   = "849a3f37-9417-4bc8-b1ba-c4743ffe8ec1"
   }
 }
 

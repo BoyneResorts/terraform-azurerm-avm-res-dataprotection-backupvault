@@ -36,11 +36,17 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = "eastus2"
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "83dbfc9b-bef3-4c24-a114-d9b523902aa3"
+  }
 }
 
 resource "azurerm_resource_group" "snap" {
   location = azurerm_resource_group.example.location
   name     = "${module.naming.resource_group.name_unique}-snap"
+  tags = {
+    yor_trace = "3eb4b138-de0a-43e1-a795-a69f72aaa5d8"
+  }
 }
 
 # AKS Cluster with System Identity
@@ -72,6 +78,9 @@ resource "azurerm_kubernetes_cluster" "example" {
   identity {
     type = "SystemAssigned"
   }
+  tags = {
+    yor_trace = "ef24d8e5-0c4f-46bd-8575-0bd5caf0e6f3"
+  }
 }
 
 
@@ -82,6 +91,9 @@ resource "azurerm_storage_account" "example" {
   location                 = azurerm_resource_group.example.location
   name                     = lower(replace("stgaks${substr(module.naming.resource_group.name_unique, -12, -1)}", "-", ""))
   resource_group_name      = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "0ef1138f-0a12-4ec6-9432-ae7ac9d22c30"
+  }
 }
 
 resource "azurerm_storage_container" "example" {

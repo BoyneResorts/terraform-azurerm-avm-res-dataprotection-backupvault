@@ -45,6 +45,9 @@ resource "random_password" "postgres_password" {
 resource "azurerm_resource_group" "example" {
   location = "Central US"
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "1c961176-0a76-4fb9-b283-157941c5f425"
+  }
 }
 
 # Create a PostgreSQL Server and Database
@@ -63,6 +66,9 @@ resource "azurerm_postgresql_server" "example" {
   public_network_access_enabled    = false
   ssl_minimal_tls_version_enforced = "TLS1_2"
   storage_mb                       = 640000
+  tags = {
+    yor_trace = "28eedea2-ee3d-4b6e-9307-f5a9a9f23244"
+  }
 }
 
 resource "azurerm_postgresql_database" "example" {
@@ -145,6 +151,9 @@ resource "azurerm_key_vault" "example" {
     ]
     tenant_id = data.azurerm_client_config.current.tenant_id
   }
+  tags = {
+    yor_trace = "ed7a4306-cee8-48ef-8cb3-a2d342060c34"
+  }
 }
 
 # Store PostgreSQL admin credentials in Key Vault
@@ -152,6 +161,9 @@ resource "azurerm_key_vault_secret" "postgres_password" {
   key_vault_id = azurerm_key_vault.example.id
   name         = "postgres-admin-password"
   value        = random_password.postgres_password.result
+  tags = {
+    yor_trace = "7d79b56a-4e2d-4f98-a5ee-deb51bc57bb9"
+  }
 }
 
 # Get current client config for Key Vault access policy

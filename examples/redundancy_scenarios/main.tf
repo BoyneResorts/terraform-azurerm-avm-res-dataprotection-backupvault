@@ -39,6 +39,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.test_regions.primary_region
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "c9dfbe59-76bc-4eaf-b356-2218e10d7633"
+  }
 }
 
 # Geo-redundant with cross-region restore enabled

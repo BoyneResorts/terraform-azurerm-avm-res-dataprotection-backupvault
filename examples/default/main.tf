@@ -31,6 +31,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = "eastus"
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "d5a1ccc5-0122-4d65-9b45-9e61b4630799"
+  }
 }
 
 # Call the Backup Vault Module
