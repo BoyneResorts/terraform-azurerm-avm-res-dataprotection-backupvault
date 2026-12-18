@@ -29,6 +29,9 @@ module "naming" {
 resource "azurerm_resource_group" "rg" {
   location = "centralus"
   name     = "${module.naming.resource_group.name_unique}-uai"
+  tags = {
+    yor_trace = "6a142b9d-95d7-4433-bd5b-a23eba3b31cc"
+  }
 }
 
 # Create User-Assigned Managed Identity
@@ -36,6 +39,9 @@ resource "azurerm_user_assigned_identity" "backup_vault_identity" {
   location            = azurerm_resource_group.rg.location
   name                = "${module.naming.user_assigned_identity.name_unique}-backup"
   resource_group_name = azurerm_resource_group.rg.name
+  tags = {
+    yor_trace = "067efc2e-ee04-43d7-ae9d-df6192c88c8a"
+  }
 }
 
 # Backup Vault with User-Assigned Identity Only

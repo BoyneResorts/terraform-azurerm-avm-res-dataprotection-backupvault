@@ -35,6 +35,9 @@ module "naming" {
 resource "azurerm_resource_group" "rg" {
   location = "eastus"
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "103514e6-4e1a-40ed-be47-a93945cda362"
+  }
 }
 
 # Key Vault
@@ -46,6 +49,9 @@ resource "azurerm_key_vault" "kv" {
   tenant_id                   = data.azurerm_client_config.current.tenant_id
   enabled_for_disk_encryption = true
   purge_protection_enabled    = true
+  tags = {
+    yor_trace = "dbd3527b-c94e-4dcd-99ac-b777a757aef8"
+  }
 }
 
 # Grant current user permissions to manage the key
@@ -70,6 +76,9 @@ resource "azurerm_key_vault_key" "key" {
   key_size     = 2048
 
   depends_on = [azurerm_key_vault_access_policy.current_user]
+  tags = {
+    yor_trace = "684d8a8c-6d6f-4744-8964-1efc862d60d6"
+  }
 }
 
 # Module under test

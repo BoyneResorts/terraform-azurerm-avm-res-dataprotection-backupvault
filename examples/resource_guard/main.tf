@@ -43,6 +43,7 @@ resource "azurerm_resource_group" "example" {
   tags = {
     Environment = "Demo"
     Purpose     = "Resource Guard Example"
+    yor_trace   = "baba06c4-017c-46bc-8370-98e9805c4ff0"
   }
 }
 

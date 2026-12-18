@@ -51,6 +51,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = "centralus"
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "d8cc0b71-52f3-435d-bb41-c6ff94aa83f1"
+  }
 }
 
 # Create a PostgreSQL Flexible Server
@@ -77,6 +80,9 @@ resource "azurerm_postgresql_flexible_server" "example" {
     day_of_week  = "4" # Thursday
     start_hour   = 2   # 2 AM, adjusted to off-peak time
     start_minute = 34
+  }
+  tags = {
+    yor_trace = "56b48ab5-a13e-4af4-8c92-1b6d392a6805"
   }
 }
 
